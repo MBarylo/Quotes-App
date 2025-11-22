@@ -1,0 +1,258 @@
+/* Загальний контейнер */
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 20px;
+  text-align: center;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* 🌞 Світла тема */
+.light {
+  background: #f5f5f5;
+  color: #222;
+}
+
+.light .quoteCard {
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.light .quote {
+  color: #333;
+}
+
+/* 🌙 Темна тема */
+.dark {
+  background: #0f0f0f;
+  color: #f5f5f5;
+}
+
+.dark .quoteCard {
+  background: #1e1e1e;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.dark .quote {
+  color: #f5f5f5;
+}
+
+/* Заголовок */
+.title {
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  color: #ff9800;
+}
+
+/* Кнопка перемикання теми */
+.themeButton {
+  background: transparent;
+  border: 2px solid #ff9800;
+  color: #ff9800;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 25px;
+  transition: all 0.3s;
+}
+
+.themeButton:hover {
+  background: #ff9800;
+  color: #fff;
+}
+
+/* Карточка з цитатою */
+.quoteCard {
+  max-width: 600px;
+  min-height: 120px;
+  padding: 25px 30px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.quote {
+  font-size: 1.3rem;
+  font-style: italic;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.author {
+  font-size: 1rem;
+  color: #ff9800;
+  font-weight: bold;
+}
+
+/* Кнопка нової цитати */
+.button {
+  background: #ff9800;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.button:hover {
+  background: #e68900;
+}
+
+/* Лоадер */
+.loading {
+  font-size: 1.1rem;
+  color: #666;
+  text-align: center;
+}
+
+/* Помилка */
+.error {
+  color: #e74c3c;
+  margin-bottom: 15px;
+}
+
+/* Контейнер кнопок */
+.shareButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 10px;
+  position: relative;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Twitter */
+.twitter {
+  background: #1da1f2;
+  padding: 12px 24px;
+  border-radius: 8px;
+  color: #fff;
+  transition: background 0.3s;
+}
+
+.twitter:hover {
+  background: #0d8ddb;
+}
+
+/* Facebook */
+.facebook {
+  background: #1877f2;
+  padding: 12px 24px;
+  border-radius: 8px;
+  color: #fff;
+  transition: background 0.3s;
+}
+
+.facebook:hover {
+  background: #125ecb;
+}
+
+/* Copy */
+.copy {
+  background: #10b981;
+  padding: 12px 24px;
+  border-radius: 8px;
+  color: #fff;
+  transition: background 0.3s;
+}
+
+.copy:hover {
+  background: #0d9d6f;
+}
+
+/* Повідомлення про копіювання */
+.copied {
+  position: fixed; /* фіксуємо відносно вікна */
+  bottom: 20px; /* відстань від низу */
+  left: 50%; /* центр по горизонталі */
+  transform: translateX(-50%);
+  background: rgba(16, 185, 129, 0.9); /* напівпрозорий зелений фон */
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  animation: fadeInOut 2s ease-in-out forwards;
+  z-index: 1000; /* поверх усіх блоків */
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+}
+
+/* Анімація появи */
+.fadeIn {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Адаптивність */
+@media (max-width: 600px) {
+  .quoteCard {
+    padding: 20px;
+  }
+
+  .quote {
+    font-size: 1.1rem;
+  }
+
+  .author {
+    font-size: 0.9rem;
+  }
+
+  .button,
+  .twitter,
+  .facebook,
+  .copy {
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+    box-sizing: border-box; /* важливо для padding */
+  }
+
+  .shareButtons {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px; /* замість gap у пікселях можна залишити, щоб відступи були рівні */
+    width: 100%;
+  }
+}
